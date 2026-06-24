@@ -1,0 +1,144 @@
+---
+const stats = [
+  { value: '15+',    label: "Ans d'expérience" },
+  { value: '1 000+', label: 'Patients satisfaits' },
+  { value: '98%',    label: 'Taux de satisfaction' },
+  { value: '5',      label: 'Spécialités dentaires' },
+];
+
+const points = [
+  'Soins sans douleur, techniques modernes',
+  'Équipements numériques de dernière génération',
+  'Prise en charge de toute la famille',
+  'Conventionné secteur 1 — remboursé',
+];
+---
+
+<section id="about" class="py-16 md:py-24 px-4 bg-white overflow-hidden">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- ── En-tête centré ── -->
+    <div class="text-center mb-10 md:mb-16">
+      <span data-anim="reveal" class="inline-flex items-center gap-2 bg-[#DCE9FF] text-[#2B6CF5] text-xs font-semibold px-4 py-2 rounded-full">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="#2B6CF5" aria-hidden="true">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+        Notre cabinet
+      </span>
+      <h2 data-anim="reveal" class="text-3xl md:text-4xl font-black text-[#00000F] leading-tight tracking-tight mt-4">
+        À propos de nous
+      </h2>
+      <p data-anim="reveal" class="mt-3 text-[#4A4A50] max-w-xl mx-auto leading-relaxed text-sm md:text-base">
+        Un cabinet dentaire moderne au cœur de <strong class="text-[#00000F] font-semibold">Roanne (42300)</strong>,
+        fondé sur l'écoute, la bienveillance et l'excellence des soins.
+      </p>
+    </div>
+
+    <!-- ── Image pleine largeur en haut | textes en dessous ── -->
+    <div class="flex flex-col gap-8 md:gap-12">
+
+      <!-- IMAGE — pleine largeur du conteneur -->
+      <div data-anim="reveal-right">
+
+        <!-- Conteneur relatif avec padding pour les badges -->
+        <div class="relative pt-5 pb-7 px-5 md:pt-6 md:pb-8 md:px-8">
+
+          <!-- Image -->
+          <div class="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-xl shadow-[#2B6CF5]/10 w-full aspect-video">
+            <img
+              src="/images/staff-d2l.webp"
+              alt="L'équipe du Cabinet D2L à Roanne"
+              class="w-full h-full object-cover"
+              width="1920"
+              height="1080"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-tr from-[#2B6CF5]/15 to-transparent pointer-events-none"></div>
+          </div>
+
+          <!-- Badge haut-gauche (note) -->
+          <div class="absolute top-0 left-0 bg-[#2B6CF5] rounded-xl md:rounded-2xl px-3 py-2 md:px-4 md:py-3 shadow-lg shadow-[#2B6CF5]/30">
+            <p class="text-xl md:text-2xl font-black text-white leading-none">4.7</p>
+            <div class="flex gap-0.5 mt-1" aria-label="Note 4.9 sur 5">
+              {[1,2,3,4,5].map(() => (
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              ))}
+            </div>
+            <p class="text-[10px] text-white/80 mt-0.5 font-medium">+560 avis</p>
+          </div>
+
+          <!-- Badge bas-droite (certifié) -->
+          <div class="absolute bottom-0 right-0 bg-white rounded-xl md:rounded-2xl px-3 py-2.5 md:px-4 md:py-3.5 shadow-xl border border-[#B1BEFB]/30 max-w-[200px]">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 md:w-9 md:h-9 bg-[#D2E2FF] rounded-lg md:rounded-xl flex items-center justify-center shrink-0">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2B6CF5" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-[#00000F] leading-tight">Certifié &amp; Agréé</p>
+                <p class="text-[10px] text-[#4A4A50] leading-tight mt-0.5 hidden sm:block">Ordre National<br/>Chirurgiens-Dentistes</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TEXTE — sous l'image -->
+      <div class="flex flex-col gap-5 md:gap-6">
+
+        <p data-anim="reveal" class="text-[#4A4A50] leading-relaxed text-sm md:text-base">
+          Le Cabinet D2L accueille chaque patient dans un environnement lumineux et apaisant.
+          Notre équipe de chirurgiens-dentistes qualifiés met tout en œuvre pour vous offrir des
+          soins de haute qualité, dans le respect et l'écoute de vos besoins.
+        </p>
+
+        <p data-anim="reveal" class="text-[#4A4A50] leading-relaxed text-sm md:text-base">
+          Des enfants aux seniors, nous accompagnons toute votre famille avec la même
+          attention et la même rigueur. Chaque patient mérite un suivi personnalisé.
+        </p>
+
+        <!-- Points clés -->
+        <ul data-anim="stagger" class="flex flex-col gap-2.5">
+          {points.map((pt) => (
+            <li class="flex items-center gap-3">
+              <span class="shrink-0 w-5 h-5 rounded-full bg-[#D2E2FF] flex items-center justify-center">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#2B6CF5" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+              <span class="text-sm font-medium text-[#00000F]">{pt}</span>
+            </li>
+          ))}
+        </ul>
+
+        <!-- Stats 2×2 -->
+        <div data-anim="stagger" class="grid grid-cols-2 gap-3">
+          {stats.map((stat) => (
+            <div class="rounded-xl md:rounded-2xl px-4 py-3 md:px-5 md:py-4 bg-[#DCE9FF] border border-[#B1BEFB]/30">
+              <p class="text-xl md:text-2xl font-black text-[#2B6CF5] leading-none">{stat.value}</p>
+              <p class="text-xs text-[#4A4A50] font-medium mt-1">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+
+        <!-- CTA -->
+        <div data-anim="reveal" class="flex flex-col sm:flex-row gap-3">
+          <a href="#contact" class="btn-primary justify-center sm:justify-start">
+            Prendre rendez-vous
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#services" class="btn-outline justify-center sm:justify-start">
+            Nos services
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

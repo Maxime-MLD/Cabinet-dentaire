@@ -1,0 +1,123 @@
+---
+const faqs = [
+  {
+    q: 'Comment prendre rendez-vous au cabinet ?',
+    a: 'Les rendez-vous se prennent uniquement par téléphone au 04 77 01 02 03 (lun–ven 8h30–19h, sam 9h–13h) ou par email à contact@dentiste.fr. Nous n\'avons pas de prise de rendez-vous en ligne.',
+  },
+  {
+    q: 'Acceptez-vous les nouveaux patients ?',
+    a: 'Oui, nous accueillons volontiers de nouveaux patients, adultes et enfants. N\'hésitez pas à nous contacter pour un premier bilan.',
+  },
+  {
+    q: 'Prenez-vous en charge les urgences dentaires ?',
+    a: 'Oui, nous réservons des créneaux d\'urgence chaque jour. En cas de douleur aiguë, appelez-nous au 04 77 01 02 03 dès l\'ouverture du cabinet.',
+  },
+  {
+    q: 'Quels modes de paiement acceptez-vous ?',
+    a: 'Nous acceptons les espèces, chèques et cartes bancaires. Des facilités de paiement peuvent être proposées pour les traitements importants.',
+  },
+  {
+    q: 'Êtes-vous conventionné avec l\'Assurance Maladie ?',
+    a: 'Oui, notre cabinet est conventionné secteur 1. Nous acceptons la carte Vitale et effectuons les feuilles de soins électroniques.',
+  },
+  {
+    q: 'À partir de quel âge peut-on amener ses enfants ?',
+    a: 'Nous recommandons une première consultation dès l\'apparition des premières dents (vers 1 an). Plus tôt votre enfant prend l\'habitude du dentiste, moins il en aura peur.',
+  },
+  {
+    q: 'Le blanchiment dentaire est-il remboursé ?',
+    a: 'Non, le blanchiment dentaire est une prestation esthétique non remboursée par l\'Assurance Maladie. Contactez-nous pour un devis personnalisé.',
+  },
+  {
+    q: 'Combien de temps dure une consultation de routine ?',
+    a: 'Un bilan + détartrage dure environ 45 à 60 minutes. Prévoyez plus de temps pour les premiers rendez-vous où un examen complet est réalisé.',
+  },
+];
+---
+
+<section id="faq" class="py-16 md:py-24 px-4 bg-bg-light">
+  <div class="max-w-3xl mx-auto">
+
+    <!-- Header -->
+    <div class="text-center mb-14">
+      <span data-anim="reveal" class="inline-flex items-center gap-2 bg-primary/10 text-primary text-xs font-semibold px-4 py-2 rounded-full">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2B6CF5" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        Questions fréquentes
+      </span>
+      <h2 data-anim="reveal" class="mt-4 text-3xl lg:text-4xl font-black text-dark">
+        Vos questions, <span class="text-primary">nos réponses</span>
+      </h2>
+      <p data-anim="reveal" class="mt-4 text-gray-mid max-w-lg mx-auto">
+        Vous avez une question ? Consultez notre FAQ ou contactez-nous directement.
+      </p>
+    </div>
+
+    <!-- Accordion -->
+    <div data-anim="stagger" class="flex flex-col gap-3" id="faq-accordion" role="list">
+      {faqs.map((faq, i) => (
+        <div class="glass-card border border-primary/10 rounded-2xl overflow-hidden" role="listitem">
+          <button
+            class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer hover:bg-primary/5 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-inset"
+            aria-expanded="false"
+            aria-controls={`faq-answer-${i}`}
+          >
+            <span class="text-sm font-semibold text-dark pr-2">{faq.q}</span>
+            <svg
+              class="faq-icon shrink-0 w-5 h-5 text-primary transition-transform duration-300"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div
+            id={`faq-answer-${i}`}
+            class="faq-answer overflow-hidden max-h-0 transition-all duration-300 ease-in-out"
+            aria-hidden="true"
+          >
+            <p class="px-6 pb-5 text-sm text-gray-mid leading-relaxed">{faq.a}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom CTA -->
+    <div data-anim="reveal" class="mt-10 text-center">
+      <p class="text-gray-mid text-sm mb-4">Vous n'avez pas trouvé votre réponse ?</p>
+      <a href="mailto:contact@dentiste.fr" class="btn-primary mx-auto w-fit">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+        </svg>
+        Poser une question par email
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.faq-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const isOpen  = btn.getAttribute('aria-expanded') === 'true';
+      const answer  = btn.nextElementSibling as HTMLElement;
+      const icon    = btn.querySelector('.faq-icon') as HTMLElement;
+
+      // Close all
+      document.querySelectorAll('.faq-btn').forEach((b) => {
+        b.setAttribute('aria-expanded', 'false');
+        (b.nextElementSibling as HTMLElement).style.maxHeight = '0';
+        (b.nextElementSibling as HTMLElement).setAttribute('aria-hidden', 'true');
+        (b.querySelector('.faq-icon') as HTMLElement).style.transform = 'rotate(0deg)';
+      });
+
+      // Open clicked (if was closed)
+      if (!isOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        answer.setAttribute('aria-hidden', 'false');
+        icon.style.transform = 'rotate(180deg)';
+      }
+    });
+  });
+</script>

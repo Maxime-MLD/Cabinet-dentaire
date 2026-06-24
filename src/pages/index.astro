@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import WhyChooseUs from '../components/WhyChooseUs.astro';
+import Services from '../components/Services.astro';
+import Reviews from '../components/Reviews.astro';
+import Contact from '../components/Contact.astro';
+import FAQ from '../components/FAQ.astro';
+import Articles from '../components/Articles.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+---
+
+<Layout
+  title="Cabinet D2L — Dentiste à Roanne (42300)"
+  description="Cabinet dentaire à Roanne (42300) — soins conservateurs, blanchiment, implants, orthodontie. Prenez rendez-vous au 04 77 01 02 03 ou par email."
+>
+  <Navbar />
+  <main id="main-content">
+    <Hero />
+    <About />
+    <WhyChooseUs />
+    <Services />
+    <Reviews />
+    <Articles />
+    <FAQ />
+    <Contact />
+  </main>
+  <Footer />
+</Layout>

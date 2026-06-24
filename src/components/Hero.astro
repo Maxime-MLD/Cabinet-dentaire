@@ -1,0 +1,335 @@
+---
+import BurgerMenu from './BurgerMenu.jsx';
+
+const NAV_LINKS = [
+  { href: '#hero',     label: 'Accueil' },
+  { href: '#about',    label: 'A propos' },
+  { href: '#services', label: 'Services' },
+  { href: '#reviews',  label: 'Avis clients' },
+  { href: '#contact',  label: 'Contact' },
+  { href: '#articles', label: 'Articles' },
+];
+---
+
+<section
+  id="hero"
+  class="relative w-full overflow-hidden bg-gradient-to-b from-[#D2E2FF] to-white"
+>
+
+  <!-- ════════════════════════════════════════
+        DESKTOP (lg+) — stage 1440×1024 scalé
+  ════════════════════════════════════════ -->
+  <div id="hero-desktop" class="hidden lg:block relative" style="height:1024px">
+    <div
+      id="hero-stage"
+      class="absolute top-0 left-1/2 -ml-[720px] w-[1440px] h-[1024px] origin-top"
+    >
+
+      <!-- Watermark "CABINET D2L" -->
+      <span
+        id="hero-watermark"
+        aria-hidden="true"
+        data-anim="hero-watermark"
+        class="absolute left-0 w-full text-center top-[200px] text-[180px] leading-none font-black whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-b from-white via-white/55 to-transparent z-[10] select-none pointer-events-none"
+      >Cabinet D2L</span>
+
+      <!-- Dent flottante -->
+      <div
+        id="hero-tooth"
+        data-anim="hero-visual"
+        data-parallax
+        style="position:absolute; left:769px; top:254px; width:470px; height:578px; z-index:2; pointer-events:none"
+      >
+        <div id="hero-tooth-bob" style="width:100%; height:100%">
+          <div id="hero-tooth-rot" style="width:100%; height:100%; transform-origin:50% 40%">
+            <div
+              id="hero-tooth-shadow"
+              style="position:absolute; bottom:2%; left:10%; width:80%; height:6%; background:radial-gradient(ellipse,rgba(43,108,245,.35) 0%,transparent 70%); filter:blur(18px); border-radius:50%; pointer-events:none; opacity:0.14"
+            ></div>
+            <img
+              src="/images/hero_dent.png"
+              alt=""
+              aria-hidden="true"
+              style="width:100%; height:100%; object-fit:contain; display:block; filter:drop-shadow(0 32px 48px rgba(43,108,245,.13))"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Navbar desktop -->
+      <div
+        id="hero-navbar"
+        data-anim="hero-item"
+        class="absolute left-[168px] top-0 w-[1104px] h-[114px] flex items-center justify-between py-[40px] box-border z-[6]"
+      >
+        <a href="#hero" class="text-[24px] font-bold leading-none text-[#00000F] no-underline">
+          <span class="nav__logo-text">Cabinet <strong class="text-[#2B6CF5]">D2L</strong></span>
+        </a>
+        <nav class="flex items-center gap-[30px]">
+          {NAV_LINKS.map(l => (
+            <a
+              href={l.href}
+              class="text-[16px] font-medium leading-none text-[#4A4A50] no-underline transition-colors duration-200 hover:text-[#2B6CF5]"
+            >{l.label}</a>
+          ))}
+        </nav>
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-[10px] text-[16px] font-medium leading-none text-[#2B6CF5] no-underline hover:text-[#1d52c9]"
+        >
+          Prendre rendez-vous
+          <svg width="7" height="14" viewBox="0 0 7 14" fill="none" aria-hidden="true" style="display:block">
+            <path d="M1 1l5 6-5 6" stroke="#2B6CF5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Accroche -->
+      <div class="absolute left-[320px] top-[490px] flex flex-col items-start z-[5]">
+        <!-- <span
+          id="hero-eyebrow"
+          style="opacity:0"
+          class="text-[20px] font-bold leading-none text-[#4A4A50] mb-4"
+        >
+          Soins esthétiques &amp; dentisterie familiale
+        </span> -->
+        <span
+          id="hero-headline-1"
+          data-anim="hero-item"
+          class="text-[40px] font-bold leading-none text-[#2B6CF5] whitespace-nowrap"
+        >
+          Votre sourire
+        </span>
+        <span
+          id="hero-headline-2"
+          data-anim="hero-item"
+          class="text-[40px] font-bold leading-none text-[#2B6CF5] whitespace-nowrap"
+        >
+          Mérite l&apos;expertise
+        </span>
+      </div>
+
+      <!-- Note 4.7 -->
+      <span
+        id="hero-rating"
+        data-anim="hero-item"
+        class="absolute left-[168px] top-[897px] text-[20px] font-medium leading-none text-[#2B6CF5] z-[5]"
+      >
+        4.7 ★
+      </span>
+      <span
+        id="hero-rating-label"
+        data-anim="hero-item"
+        class="absolute left-[168px] top-[937px] text-[20px] font-normal leading-none text-[#00000F] z-[5]"
+      >
+        Recommandé par nos patients
+      </span>
+
+      <!-- Expert centré -->
+      <span
+        id="hero-expert"
+        data-anim="hero-item"
+        class="absolute left-0 top-[870px] w-[1440px] text-center text-[16px] font-medium leading-none text-[rgba(74,74,80,0.6)] z-[5]"
+      >
+        Votre <strong class="text-[rgba(74,74,80,0.92)] font-bold">Expert</strong> Dentiste à <strong class="text-[rgba(74,74,80,0.92)] font-bold">Roanne</strong>
+      </span>
+
+      <!-- CTA -->
+      <a
+        id="hero-cta"
+        href="#contact"
+        data-anim="hero-item"
+        class="absolute left-[585px] top-[927px] w-[270px] h-[55px] rounded-full bg-[#2B6CF5] flex items-center justify-center gap-[10px] text-white text-[16px] font-medium leading-none no-underline z-[5] shadow-[0_14px_30px_rgba(43,108,245,.32)] transition-all duration-200 hover:bg-[#1d52c9] hover:-translate-y-0.5"
+      >
+        <span>Prendre rendez-vous</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:block">
+          <path d="M7 17 17 7M9 7h8v8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+
+      <!-- Patients -->
+      <div
+        id="hero-patients"
+        data-anim="hero-item"
+        class="absolute left-[1055px] top-[937px] flex items-center z-[5]"
+      >
+        <div class="flex">
+          <span
+            class="w-[36px] h-[36px] rounded-full bg-center bg-cover [box-shadow:0_0_0_2px_#fff] inline-block"
+            style="background-image:url('/images/avatar.jpg')"
+          ></span>
+          <span
+            class="w-[36px] h-[36px] rounded-full -ml-[12px] bg-center bg-cover [box-shadow:0_0_0_2px_#fff] inline-block"
+            style="background-image:url('/images/avatar2.jpg');"
+          ></span>
+          <span
+            class="w-[36px] h-[36px] rounded-full -ml-[12px] bg-center bg-cover [box-shadow:0_0_0_2px_#fff] inline-block"
+            style="background-image:url('/images/avatar1.jpg');"
+          ></span>
+        </div>
+        <div class="flex flex-col gap-[5px] ml-[8px]">
+          <strong class="text-[20px] font-semibold leading-none text-[#00000F]">+10K</strong>
+          <span class="text-[12px] font-normal leading-none text-[#4A4A50]">Patients satisfait</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!-- /hero-desktop -->
+
+  <!-- ════════════════════════════════════════
+       MOBILE (< lg) — layout empilé
+  ════════════════════════════════════════ -->
+  <div class="lg:hidden flex flex-col min-h-screen px-7 sm:px-10 pb-10">
+
+    <!-- Navbar mobile -->
+    <div
+      id="hero-nav-mobile"
+      data-anim="hero-item"
+      class="flex items-center justify-between pt-6 relative z-10"
+    >
+      <a href="#hero" class="text-[18px] font-bold leading-none text-[#00000F] no-underline">
+        Cabinet <strong class="text-[#2B6CF5]">D2L</strong>
+      </a>
+      <BurgerMenu client:load />
+    </div>
+
+    <!-- Titre H1 — watermark "Cabinet D2L" (grand, blanc, estompé) -->
+    <h1
+      id="hero-title-mobile"
+      data-anim="hero-watermark"
+      class="text-[clamp(46px,13vw,104px)] font-black leading-none tracking-[-0.01em] text-transparent bg-clip-text bg-gradient-to-b from-white via-white/55 to-transparent whitespace-nowrap select-none m-0 mt-8 md:mt-12 text-center md:text-left relative z-[1]"
+    >
+      Cabinet D2L
+    </h1>
+
+    <!-- Sous le H1 :
+         · tablette (md+) → accroche à gauche / image à droite
+         · mobile         → image (plus petite) puis accroche -->
+    <div class="flex flex-col-reverse md:flex-row md:items-center md:gap-10 mt-5 md:mt-8">
+
+      <!-- Texte d'accroche (centré en mobile, à gauche en tablette) -->
+      <div class="flex flex-col items-center text-center md:items-start md:text-left md:flex-1 relative z-[5]">
+        <span
+          id="hero-eyebrow-mobile"
+          data-anim="hero-item"
+          class="text-[14px] md:text-[16px] font-semibold text-[#4A4A50] tracking-[0.01em] block"
+        >
+          Soins esthétiques &amp; dentisterie familiale
+        </span>
+        <p
+          id="hero-accroche-mobile"
+          data-anim="hero-item"
+          class="text-[clamp(26px,5.5vw,42px)] md:text-[30px] md:whitespace-nowrap font-bold leading-[1.12] tracking-[-0.02em] text-[#2B6CF5] mt-3"
+        >
+          Votre sourire<br />Mérite l&apos;expertise
+        </p>
+      </div>
+
+      <!-- Image dent (droite en tablette, plus petite en mobile) -->
+      <div class="flex justify-center md:flex-1 md:justify-end relative z-[6]">
+        <div
+          id="hero-tooth-mobile"
+          data-anim="hero-visual"
+          data-parallax
+          class="relative w-[min(50vw,205px)] md:w-[min(28vw,255px)]"
+        >
+          <div id="hero-tooth-bob-mobile">
+            <div id="hero-tooth-rot-mobile" style="transform-origin:50% 40%">
+              <div
+                id="hero-tooth-shadow-mobile"
+                style="position:absolute; bottom:-4%; left:10%; width:80%; height:12%; background:radial-gradient(ellipse,rgba(43,108,245,.3) 0%,transparent 70%); filter:blur(14px); border-radius:50%; pointer-events:none; opacity:0.1"
+              ></div>
+              <img
+                src="/images/hero_dent.png"
+                alt=""
+                aria-hidden="true"
+                class="w-full h-auto object-contain block"
+                style="filter:drop-shadow(0 20px 32px rgba(43,108,245,.14))"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Barre du bas — ancrée en bas comme desktop :
+         note 4.7 (gauche) · expert + CTA (centre) · patients (droite) -->
+    <div
+      id="hero-bottom-mobile"
+      data-anim="hero-item"
+      class="pt-8 flex-1 md:flex-none md:mt-auto flex flex-col gap-6 md:flex-row md:items-center md:justify-between relative z-[5]"
+    >
+      <!-- Centre : Expert + CTA -->
+      <div class="flex flex-col items-center gap-3 md:order-2">
+        <p
+          id="hero-expert-mobile"
+          class="text-[13px] text-[rgba(74,74,80,.6)] m-0 text-center"
+        >
+          Votre <strong class="font-bold text-[rgba(74,74,80,.92)]">Expert Dentiste</strong> à <strong class="font-bold text-[rgba(74,74,80,.92)]">Roanne</strong>
+        </p>
+        <a
+          id="hero-cta-mobile"
+          href="#contact"
+          class="inline-flex items-center gap-2 bg-[#2B6CF5] text-white text-[15px] font-medium py-[14px] px-[30px] rounded-full shadow-[0_12px_28px_rgba(43,108,245,.28)] no-underline whitespace-nowrap transition-transform duration-200 hover:scale-[1.02]"
+        >
+          Prendre rendez-vous
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:block">
+            <path d="M7 17 17 7M9 7h8v8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Note 4.7 (gauche) + Patients (droite) : en ligne sur mobile (collés en bas), séparés sur tablette -->
+      <div class="flex items-center justify-between mt-auto md:mt-0 md:contents">
+        <div class="md:order-1">
+          <span class="text-[18px] font-bold text-[#2B6CF5] block leading-none mb-[3px]">4.7 ★</span>
+          <p class="text-[11px] text-[#00000F] m-0">Recommandé par nos patients</p>
+        </div>
+        <div class="flex items-center gap-2 md:order-3">
+          <div class="flex items-center">
+            <span
+              class="w-[28px] h-[28px] rounded-full bg-center bg-cover [box-shadow:0_0_0_2px_#fff] inline-block relative z-[3]"
+              style="background-image:url('/images/avatar.jpg')"
+            ></span>
+            <span
+              class="w-[28px] h-[28px] rounded-full -ml-[9px] bg-center bg-cover [box-shadow:0_0_0_2px_#fff] inline-block relative z-[2]"
+              style="background-image:url('/images/avatar2.jpg');"
+            ></span>
+            <span
+              class="w-[28px] h-[28px] rounded-full -ml-[9px] bg-center bg-cover [box-shadow:0_0_0_2px_#fff] inline-block relative z-[1]"
+              style="background-image:url('/images/avatar1.jpg');"
+            ></span>
+          </div>
+          <div>
+            <p class="text-[16px] font-bold text-[#00000F] leading-none m-0">10K+</p>
+            <p class="text-[11px] text-[#4A4A50] m-0">Patients satisfait</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- /mobile -->
+
+</section>
+
+<script>
+  // Scale du stage desktop 1440×1024 → viewport
+  (function () {
+    const wrap  = document.getElementById('hero-desktop') as HTMLElement | null;
+    const stage = document.getElementById('hero-stage')   as HTMLElement | null;
+    if (!wrap || !stage) return;
+    function fit() {
+      const s = Math.min(wrap!.clientWidth / 1440, window.innerHeight / 1024);
+      stage!.style.transform = 'scale(' + s + ')';
+      // La hauteur ne descend jamais sous celle du viewport : le hero
+      // remplit toujours l'écran, la section suivante ne remonte pas.
+      wrap!.style.height = Math.max(1024 * s, window.innerHeight) + 'px';
+    }
+    fit();
+    window.addEventListener('resize', fit, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(wrap);
+  })();
+</script>

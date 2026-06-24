@@ -1,0 +1,106 @@
+---
+import Animation from '../animations/Animation.jsx';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+}
+
+const {
+  title = 'Cabinet Dentaire Roanne | Soins Dentaires de Qualité à Roanne (42300)',
+  description = 'Cabinet dentaire à Roanne (42300). Consultations, soins, blanchiment, implants. Prenez rendez-vous par téléphone au 04-77-01-02-03 ou par email.',
+  canonical = 'https://www.cabinet-dentaire-roanne.fr',
+  ogImage = '/images/og-image.jpg',
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- SEO Primary -->
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+
+  <!-- SEO Robots -->
+  <meta name="robots" content="index, follow" />
+  <meta name="googlebot" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url"         content={canonical} />
+  <meta property="og:image"       content={ogImage} />
+  <meta property="og:locale"      content="fr_FR" />
+  <meta property="og:site_name"   content="Cabinet Dentaire Roanne" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image"       content={ogImage} />
+
+  <!-- Geo / Local SEO -->
+  <meta name="geo.region"      content="FR-42" />
+  <meta name="geo.placename"   content="Roanne" />
+  <meta name="geo.position"    content="46.037;4.071" />
+  <meta name="ICBM"            content="46.037, 4.071" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "Cabinet Dentaire Roanne",
+    "description": "Cabinet dentaire proposant des soins dentaires complets à Roanne (42300).",
+    "url": "https://www.cabinet-dentaire-roanne.fr",
+    "telephone": "+33477010203",
+    "email": "contact@dentiste.fr",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Roanne",
+      "addressLocality": "Roanne",
+      "postalCode": "42300",
+      "addressCountry": "FR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 46.037,
+      "longitude": 4.071
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:30", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "13:00" }
+    ],
+    "priceRange": "€€",
+    "image": "https://www.cabinet-dentaire-roanne.fr/images/og-image.jpg",
+    "sameAs": [
+      "https://www.facebook.com/cabinet-dentaire-roanne",
+      "https://www.instagram.com/cabinet-dentaire-roanne"
+    ]
+  }
+  </script>
+</head>
+<body class="bg-white text-dark antialiased">
+  <!-- Skip to main content (accessibility) -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">
+    Aller au contenu principal
+  </a>
+
+  <slot />
+
+  <!-- Animations centralisées (GSAP + ScrollTrigger) — montées une seule fois -->
+  <Animation client:load />
+</body>
+</html>

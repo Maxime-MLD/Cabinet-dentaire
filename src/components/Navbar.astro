@@ -1,0 +1,68 @@
+---
+import BurgerMenu from './BurgerMenu.jsx';
+
+const navLinks = [
+  { href: '#hero',     label: 'Accueil' },
+  { href: '#about',    label: 'À propos' },
+  { href: '#services', label: 'Services' },
+  { href: '#avis',  label: 'Avis clients' },
+  { href: '#contact',  label: 'Contact' },
+  { href: '#articles', label: 'Articles' },
+];
+---
+
+<header id="site-nav" class="nav nav--float nav--hidden" aria-label="Navigation principale">
+  <div class="nav__inner container">
+
+    <!-- Logo -->
+    <a href="#hero" class="nav__logo" aria-label="Cabinet Dentaire">
+      <span class="nav__logo-text">Cabinet <strong class="text-[#2B6CF5]">D2L</strong></span>
+    </a>
+
+    <!-- Liens desktop (cachés sur tablette/mobile via CSS) -->
+    <nav class="nav__links" aria-label="Liens principaux">
+      {navLinks.map(l => (
+        <a href={l.href} class="nav__link">{l.label}</a>
+      ))}
+    </nav>
+
+    <!-- CTA desktop -->
+    <div class="nav__cta">
+      <a href="#contact" class="nav__rdv">
+        Prendre rendez-vous
+        <svg width="7" height="14" viewBox="0 0 7 14" fill="none" aria-hidden="true" style="display:block">
+          <path d="M1 1l5 6-5 6" stroke="#2B6CF5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Burger React (visible tablette + mobile) -->
+    <div class="nav__burger-wrap">
+      <BurgerMenu client:load />
+    </div>
+
+  </div>
+</header>
+
+<style>
+  /* Burger visible seulement sur tablette + mobile */
+  .nav__burger-wrap { display: none; }
+
+  @media (max-width: 1024px) {
+    .nav__links { display: none !important; }
+    .nav__cta   { display: none !important; }
+    .nav__burger-wrap { display: flex; align-items: center; }
+  }
+</style>
+
+<script>
+  const nav = document.getElementById('site-nav')!;
+
+  function onScroll() {
+    const past = window.scrollY > window.innerHeight * 0.6;
+    nav.classList.toggle('nav--hidden',  !past);
+    nav.classList.toggle('nav--scrolled', past);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>

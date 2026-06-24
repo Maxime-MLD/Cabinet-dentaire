@@ -1,0 +1,104 @@
+---
+const services = [
+  {
+    img: '/images/enfant.jpeg',
+    tag: 'Pédiatrie',
+    title: 'Dentisterie pour enfant',
+    desc: 'Soins adaptés aux enfants dans un environnement rassurant, pour poser les bases d\'une bonne hygiène.',
+  },
+  {
+    img: '/images/caries.jpg',
+    tag: 'Soins',
+    title: 'Soins Conservateurs',
+    desc: 'Traitement des caries, obturations esthétiques et soins des canaux pour préserver vos dents naturelles.',
+  },
+  {
+    img: '/images/blanche.png',
+    tag: 'Esthétique',
+    title: 'Blanchiment Dentaire',
+    desc: 'Retrouvez un sourire éclatant grâce à nos techniques de blanchiment professionnelles et sûres.',
+  },
+  {
+    img: '/images/goutiere.png',
+    tag: 'Orthodontie',
+    title: 'Alignement Dentaire',
+    desc: 'Gouttières transparentes et appareils orthodontiques pour un sourire aligné à tout âge.',
+  },
+  {
+    img: '/images/detartrage.png',
+    tag: 'Prévention',
+    title: 'Bilan & Détartrage',
+    desc: 'Examen complet de votre santé bucco-dentaire, détartrage et conseils d\'hygiène personnalisés.',
+  },
+  {
+    img: '/images/implant.png',
+    tag: 'Chirurgie',
+    title: 'Implants Dentaires',
+    desc: 'Solution durable pour remplacer les dents manquantes avec des implants en titane de haute qualité.',
+  },
+];
+---
+
+<section id="services" class="py-16 md:py-24 px-4 bg-white">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+      <div>
+        <span data-anim="reveal" class="inline-flex items-center gap-2 bg-primary/10 text-primary text-xs font-semibold px-4 py-2 rounded-full">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#2B6CF5" aria-hidden="true">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+          Nos services
+        </span>
+        <h2 data-anim="reveal" class="mt-4 text-3xl lg:text-4xl font-black text-dark leading-tight">
+          Des soins complets <span class="text-primary">pour toute la famille</span>
+        </h2>
+      </div>
+      <a href="#contact" data-anim="reveal" class="btn-outline self-start md:self-auto shrink-0">
+        Consulter
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Services grid -->
+    <div data-anim="stagger" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+      {services.map((service) => (
+        <article class="group rounded-3xl overflow-hidden bg-bg-light border border-primary/8 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 transition-all duration-300 cursor-default">
+          <!-- Image -->
+          <div class="relative h-48 overflow-hidden">
+            <img
+              src={service.img}
+              alt={service.title}
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              width="400"
+              height="192"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/30 to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-white/90 text-primary text-xs font-semibold px-3 py-1 rounded-full">
+              {service.tag}
+            </span>
+          </div>
+          <!-- Content -->
+          <div class="p-5">
+            <h3 class="text-base font-bold text-dark mb-2">{service.title}</h3>
+            <p class="text-sm text-gray-mid leading-relaxed">{service.desc}</p>
+            <a
+              href="#contact"
+              class="inline-flex items-center gap-1.5 text-primary text-sm font-semibold mt-4 hover:gap-3 transition-all duration-200 cursor-pointer"
+              aria-label={`En savoir plus sur ${service.title}`}
+            >
+              En savoir plus
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
